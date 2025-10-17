@@ -1,0 +1,49 @@
+
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="LocalSalesInventoryPro.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:LocalSalesInventoryPro.Views"
+    Shell.FlyoutBehavior="Flyout"
+    FlowDirection="RightToLeft">
+
+    <TabBar>
+        <ShellContent
+            Title="لوحة التحكم"
+            ContentTemplate="{DataTemplate local:DashboardPage}"
+            Icon="dashboard.png"
+            Route="DashboardPage" />
+
+        <ShellContent
+            Title="المنتجات"
+            ContentTemplate="{DataTemplate local:ProductsPage}"
+            Icon="products.png"
+            Route="ProductsPage" />
+
+        <ShellContent
+            Title="نقطة البيع"
+            ContentTemplate="{DataTemplate local:POSPage}"
+            Icon="pos.png"
+            Route="POSPage" />
+
+        <ShellContent
+            Title="المخزون"
+            ContentTemplate="{DataTemplate local:InventoryPage}"
+            Icon="inventory.png"
+            Route="InventoryPage" />
+
+        <ShellContent
+            Title="التقارير"
+            ContentTemplate="{DataTemplate local:ReportsPage}"
+            Icon="reports.png"
+            Route="ReportsPage" />
+
+        <ShellContent
+            Title="الإعدادات"
+            ContentTemplate="{DataTemplate local:SettingsPage}"
+            Icon="settings.png"
+            Route="SettingsPage" />
+    </TabBar>
+
+</Shell>

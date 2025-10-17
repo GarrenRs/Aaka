@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LocalSalesInventoryPro", "LocalSalesInventoryPro.csproj", "{AE9BC2C4-7308-6BD8-BF7E-DEBB4C4A3A09}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{AE9BC2C4-7308-6BD8-BF7E-DEBB4C4A3A09}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AE9BC2C4-7308-6BD8-BF7E-DEBB4C4A3A09}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AE9BC2C4-7308-6BD8-BF7E-DEBB4C4A3A09}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AE9BC2C4-7308-6BD8-BF7E-DEBB4C4A3A09}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {ECA1B6A7-D080-4615-AE3F-3A90A53B54FD}
+	EndGlobalSection
+EndGlobal

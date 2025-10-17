@@ -1,0 +1,84 @@
+
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:LocalSalesInventoryPro.ViewModels"
+             x:Class="LocalSalesInventoryPro.Views.ProductsPage"
+             x:DataType="vm:ProductsViewModel"
+             Title="المنتجات"
+             FlowDirection="RightToLeft">
+
+    <Grid RowDefinitions="Auto,*" Padding="20" RowSpacing="15">
+        
+        <!-- شريط البحث والإضافة -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+            <SearchBar Grid.Column="0" 
+                       Text="{Binding SearchText}"
+                       SearchCommand="{Binding SearchProductsCommand}"
+                       Placeholder="ابحث عن منتج بالاسم أو الباركود..."/>
+            
+            <Button Grid.Column="1" 
+                    Text="➕ إضافة"
+                    Style="{StaticResource PrimaryButton}"
+                    Command="{Binding AddProductCommand}"/>
+        </Grid>
+
+        <!-- قائمة المنتجات -->
+        <CollectionView Grid.Row="1" 
+                        ItemsSource="{Binding Products}"
+                        SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Style="{StaticResource CardStyle}" Margin="0,0,0,10">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                            
+                            <!-- صورة المنتج -->
+                            <Frame Grid.Column="0" 
+                                   WidthRequest="60" 
+                                   HeightRequest="60" 
+                                   CornerRadius="8"
+                                   Padding="0"
+                                   BackgroundColor="{StaticResource Primary}">
+                                <Label Text="📦" 
+                                       FontSize="32" 
+                                       HorizontalOptions="Center" 
+                                       VerticalOptions="Center"/>
+                            </Frame>
+
+                            <!-- معلومات المنتج -->
+                            <VerticalStackLayout Grid.Column="1" Spacing="5" VerticalOptions="Center">
+                                <Label Text="{Binding Name}" 
+                                       Style="{StaticResource SubtitleLabel}"/>
+                                <Label Text="{Binding Barcode, StringFormat='الباركود: {0}'}" 
+                                       Style="{StaticResource BodyLabel}"/>
+                                <HorizontalStackLayout Spacing="10">
+                                    <Label Text="{Binding Price, StringFormat='السعر: {0:N2} ريال'}" 
+                                           Style="{StaticResource BodyLabel}"/>
+                                    <Label Text="{Binding Quantity, StringFormat='الكمية: {0}'}" 
+                                           Style="{StaticResource BodyLabel}"
+                                           TextColor="{Binding IsLowStock, Converter={StaticResource BoolToColorConverter}}"/>
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+
+                            <!-- أزرار الإجراءات -->
+                            <HorizontalStackLayout Grid.Column="2" Spacing="5" VerticalOptions="Center">
+                                <Button Text="✏️" 
+                                        BackgroundColor="Transparent"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ProductsViewModel}}, Path=EditProductCommand}"
+                                        CommandParameter="{Binding .}"/>
+                                <Button Text="🗑️" 
+                                        BackgroundColor="Transparent"
+                                        TextColor="{StaticResource Error}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ProductsViewModel}}, Path=DeleteProductCommand}"
+                                        CommandParameter="{Binding .}"/>
+                            </HorizontalStackLayout>
+
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>
